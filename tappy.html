@@ -39,7 +39,7 @@
 		var touchPoints = new Array();
 // @ts-check
 		/**
-		 * @param {}
+		 * @param {MouseEvent | PointerEvent} event
 		 */
 		function touch(event) {
 			var dotbox = document.getElementById("dotbox");
@@ -62,10 +62,10 @@
 				//touchPoint.style.background = `rgb(${touchsize<256?touchsize:255}, 255, ${touch.radiusX})`;
 				touchPoint.style.background = `rgb(${255<rgbval?510>rgbval?rgbval%255:255:0}, ${256>rgbval?rgbval:rgbval>510?765-rgbval:255}, 0)`;
 				touchPoint.style.height = touchPoint.style.width = touch.force * multiplier + "px";
-				if (!touch.force) return;
-				touchPoint.style.top = touch.clientY - touch.force * multiplier / 2 + "px";
-				touchPoint.style.left = touch.clientX - touch.force * multiplier / 2 + "px";
-				touchPoint.style.borderRadius = touch.force * multiplier / 2 + "px";
+				var force = touch.force ? touch.force : 1;
+				touchPoint.style.top = touch.clientY - force * multiplier / 2 + "px";
+				touchPoint.style.left = touch.clientX - force * multiplier / 2 + "px";
+				touchPoint.style.borderRadius = force * multiplier / 2 + "px";
 			});
 			//else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
 		}
