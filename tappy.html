@@ -38,7 +38,8 @@
 
 		var touchPoints = new Array();
 
-		function touch(event){
+		/** @param */
+		function touch(event) {
 			var dotbox = document.getElementById("dotbox");
 			//if(event.touches.length==0) touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
 			if(event.changedTouches) Array.from(event.changedTouches).forEach(touch=>{
@@ -46,6 +47,8 @@
 				if(event.type=="touchstart") touchPoints[touch.identifier] = dotbox.appendChild(document.createElement("dot"));
 				if(event.type=="touchend") dotbox.removeChild(touchPoints[touch.identifier]);
 				touchPoint = touchPoints[touch.identifier];
+
+
 
 				var multiplier = 500;
 				var touchsize = touch.radiusX**1.5;
@@ -56,9 +59,10 @@
 				//`R:${256>rgbval?rgbval:rgbval>510?765-rgbval:255} G:${255<rgbval?510>rgbval?rgbval%255:255:0} B:${rgbval%256}`
 				//touchPoint.style.background = `rgb(${touchsize<256?touchsize:255}, 255, ${touch.radiusX})`;
 				touchPoint.style.background = `rgb(${255<rgbval?510>rgbval?rgbval%255:255:0}, ${256>rgbval?rgbval:rgbval>510?765-rgbval:255}, 0)`;
+				touchPoint.style.height = touchPoint.style.width = touch.force * multiplier + "px";
+				if (!touch.force) return;
 				touchPoint.style.top = touch.clientY - touch.force * multiplier / 2 + "px";
 				touchPoint.style.left = touch.clientX - touch.force * multiplier / 2 + "px";
-				touchPoint.style.height = touchPoint.style.width = touch.force * multiplier + "px";
 				touchPoint.style.borderRadius = touch.force * multiplier / 2 + "px";
 			});
 			//else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
