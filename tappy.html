@@ -57,6 +57,7 @@
 				//rgbrange = (touch.radiusX + touch.radiusY)**2;
 				var rgbval = (touch.radiusX+touch.radiusY)**1.2+255//(touch.radiusX + touch.radiusY)**2;
 				//if(rgbrange>510)
+				if (touch.angle) rgbval = touch.angle * 255;
 				//var rgbval = 765;
 				//`R:${256>rgbval?rgbval:rgbval>510?765-rgbval:255} G:${255<rgbval?510>rgbval?rgbval%255:255:0} B:${rgbval%256}`
 				//touchPoint.style.background = `rgb(${touchsize<256?touchsize:255}, 255, ${touch.radiusX})`;
@@ -67,7 +68,7 @@
 				touchPoint.style.left = touch.clientX - force * multiplier / 2 + "px";
 				touchPoint.style.borderRadius = force * multiplier / 2 + "px";
 			});
-			//else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
+			else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
 		}
 
 		document.addEventListener("mousedown", touch);
