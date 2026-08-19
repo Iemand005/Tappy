@@ -68,8 +68,8 @@
 				touchPoint.style.background = `rgb(${255<rgbval?510>rgbval?rgbval%255:255:0}, ${256>rgbval?rgbval:rgbval>510?765-rgbval:255}, 0)`;
 				var force = touch.force ? touch.force : 0.2;
 				touchPoint.style.height = touchPoint.style.width = force * multiplier + "px";
-				touchPoint.style.top = y + "px";
-				touchPoint.style.left = x + "px";
+				// touchPoint.style.top = y + "px";
+				// touchPoint.style.left = x + "px";
 				touchPoint.style.transform = "translate(" + x + "px," + y + "px)"
 				touchPoint.style.borderRadius = force * multiplier / 2 + "px";
 			});
