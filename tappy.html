@@ -66,11 +66,11 @@
 				var force = touch.force ? touch.force : 0.2;
 				var y = touch.clientY - force * multiplier / 2, x = touch.clientX - force * multiplier / 2
 
-				touchPoint.style.background = `rgb(${255<rgbval?510>rgbval?rgbval%255:255:0}, ${256>rgbval?rgbval:rgbval>510?765-rgbval:255}, 0)`;
-				touchPoint.style.height = touchPoint.style.width = force * multiplier + "px";
+				// touchPoint.style.background = `rgb(${255<rgbval?510>rgbval?rgbval%255:255:0}, ${256>rgbval?rgbval:rgbval>510?765-rgbval:255}, 0)`;
+				// touchPoint.style.height = touchPoint.style.width = force * multiplier + "px";
 				// touchPoint.style.top = y + "px";
 				// touchPoint.style.left = x + "px";
-				touchPoint.style.transform = "translate(" + x + "px," + y + "px)"
+				touchPoint.style.transform = "translate(" + touch.clientX + "px," + touch.clientY + "px)"
 				touchPoint.style.borderRadius = force * multiplier / 2 + "px";
 			});
 			else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
