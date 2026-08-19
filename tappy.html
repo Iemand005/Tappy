@@ -72,7 +72,7 @@
 				// touchPoint.style.top = y + "px";
 				// touchPoint.style.left = x + "px";
 				var scale = force;
-				touchPoint.style.transform = "translate(" + touch.clientX - 50 + "px," + touch.clientY - 50 + "px) scale(" + scale + ")";
+				touchPoint.style.transform = "translate(" + (touch.clientX - 50) + "px," + (touch.clientY - 50) + "px) scale(" + scale + ")";
 				// touchPoint.style.borderRadius = force * multiplier / 2 + "px";
 			});
 			else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
