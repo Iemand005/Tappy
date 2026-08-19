@@ -48,7 +48,6 @@
 		 */
 		function touch(event) {
 			var dotbox = document.getElementById("dotbox");
-			//if(event.touches.length==0) touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
 			if(event.changedTouches) Array.from(event.changedTouches).forEach(touch=>{
 
 				if(event.type=="touchstart") touchPoints[touch.identifier] = dotbox.appendChild(document.createElement("dot"));
@@ -73,7 +72,6 @@
 				// touchPoint.style.left = x + "px";
 				var scale = force;
 				touchPoint.style.transform = "translate(" + (touch.clientX - 50) + "px," + (touch.clientY - 50) + "px) scale(" + scale + ")";
-				// touchPoint.style.borderRadius = force * multiplier / 2 + "px";
 			});
 			else touchPoints.forEach(touchPoint=>dotbox.removeChild(touchPoint));
 		}
